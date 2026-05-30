@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Generator - Inspirational Quotes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>✨ Quote Generator</h1>
+      <p class="subtitle">Get inspired with daily quotes</p>
+    </header>
+
+    <main class="main-content">
+      <!-- Quote Display Section -->
+      <section class="quote-section">
+        <div class="quote-box">
+          <div id="quoteText" class="quote-text">
+            "Click 'Get Quote' to fetch an inspirational quote..."
+          </div>
+          <div id="quoteAuthor" class="quote-author">
+            — Quote Generator
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button id="getQuoteBtn" class="btn btn-primary">
+            Get New Quote
+          </button>
+          <button id="shareQuoteBtn" class="btn btn-secondary" disabled>
+            Share Quote
+          </button>
+          <button id="copyQuoteBtn" class="btn btn-secondary" disabled>
+            Copy Quote
+          </button>
+        </div>
+
+        <div id="stats" class="stats-box">
+          <p>Total quotes fetched: <strong id="totalQuotes">0</strong></p>
+        </div>
+      </section>
+
+      <!-- Tabs Section -->
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-button active" data-tab="history">
+            📚 History
+          </button>
+          <button class="tab-button" data-tab="about">
+            ℹ️ About
+          </button>
+        </div>
+
+        <!-- History Tab -->
+        <section id="history-tab" class="tab-content active">
+          <div class="history-controls">
+            <input
+              type="text"
+              id="searchInput"
+              class="search-box"
+              placeholder="Search quotes..."
+            >
+            <button id="clearHistoryBtn" class="btn btn-danger">
+              Clear All History
+            </button>
+          </div>
+
+          <div id="historyList" class="history-list">
+            <p class="empty-message">No quotes in history yet. Fetch a quote to get started!</p>
+          </div>
+        </section>
+
+        <!-- About Tab -->
+        <section id="about-tab" class="tab-content">
+          <div class="about-content">
+            <h2>About This Application</h2>
+            <p>
+              This Quote Generator demonstrates modern web development practices including:
+            </p>
+            <ul>
+              <li><strong>API Integration:</strong> Fetches random quotes from the Quotable API</li>
+              <li><strong>Database Management:</strong> Stores quotes in SQLite for history tracking</li>
+              <li><strong>Frontend Development:</strong> Interactive UI with smooth animations</li>
+              <li><strong>RESTful Backend:</strong> Built with Node.js and Express</li>
+              <li><strong>Data Persistence:</strong> All quotes are saved locally for future reference</li>
+            </ul>
+
+            <h3>Features</h3>
+            <ul>
+              <li>🎲 Fetch random quotes from an external API</li>
+              <li>💾 Automatic saving to local SQLite database</li>
+              <li>📚 View complete quote history</li>
+              <li>🔍 Search through your quotes</li>
+              <li>📋 Copy quotes to clipboard</li>
+              <li>📤 Share quotes on social media</li>
+              <li>📊 View statistics about your quote collection</li>
+            </ul>
+
+            <h3>API Endpoints</h3>
+            <ul>
+              <li><code>GET /api/quote</code> - Fetch and save a new quote</li>
+              <li><code>GET /api/history</code> - Get all saved quotes</li>
+              <li><code>GET /api/stats</code> - Get collection statistics</li>
+              <li><code>DELETE /api/quote/:id</code> - Delete a specific quote</li>
+              <li><code>POST /api/clear-history</code> - Clear all quotes</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 Quote Generator | Built with Node.js, Express & SQLite</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
